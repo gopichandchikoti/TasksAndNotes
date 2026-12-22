@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { db } from '../db/database';
-import { deliverReminders } from '../platform/reminders';
+import { deliverReminders, showReminder } from '../platform/reminders';
 import { useText, type ContentKey } from '../content';
 
 export function usePlatform(theme: 'light' | 'dark' | 'system') {
@@ -30,15 +30,8 @@ export function usePlatform(theme: 'light' | 'dark' | 'system') {
     async function check() {
       if (!('Notification' in window) || Notification.permission !== 'granted') return;
       try {
-        await deliverReminders(
-          db,
-          (task) =>
-            new Notification(reminderTitle, {
-              body: task.title,
-              tag: task.id,
-              icon: `${import.meta.env.BASE_URL}icon-192.png`,
-            }),
-        );
+        await deliverReminders(db, (task) => showReminder(task, reminderTitle));
+        setError(undefined);
       } catch {
         setError('error.notifications');
       }

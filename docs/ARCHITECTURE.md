@@ -157,7 +157,9 @@ serves two byte-distinct actual service workers and verifies waiting/activation 
 Foreground reminder checks run every 15 seconds and on visibility changes. Permission must be granted
 by the user. A transaction suppresses duplicate reminders between tabs. Successful notification
 delivery is recorded without changing editor revision; ordinary edits preserve that bookkeeping.
-Permission/platform failures are visible. Alerts are best effort: app closure, sleep, throttling or
+Permission/platform failures are visible. Desktop pages create the notification directly. Chrome on
+Android refuses that, so there the service worker shows it, and `public/notification-click.js` brings
+the app back when it is tapped. Alerts are best effort: app closure, sleep, throttling or
 notification-center behavior can delay/prevent them. No background push service is implied.
 
 ## 9. Privacy, security and egress
@@ -215,18 +217,18 @@ Duplication measured 0.40%, below the 3% target. These checks do not establish c
 
 ## 11. Requirements traceability
 
-| Capability / acceptance                       | Owner                         | Status and evidence                                                         | Risk                                               |
-| --------------------------------------------- | ----------------------------- | --------------------------------------------------------------------------- | -------------------------------------------------- |
-| Scaffold, models, local storage, upgrades     | models + db                   | Verified; repository and migration tests                                    | Browser eviction remains possible                  |
-| Tasks, metadata, subtasks, projects, ordering | tasks + projects + repository | Verified; UI/domain/browser tests                                           | Large vault performance unmeasured                 |
-| Undo, bulk, archive, trash and restore        | repository + WorkspaceList    | Verified; stale/bulk rollback and UI tests                                  | Undo is session-local and last action only         |
-| Notes, tags, pins, safe preview, autosave     | notes + useDraft              | Verified; UI and malicious Markdown browser tests                           | Abrupt OS closure can lose the last unsaved input  |
-| Search and filters                            | domain/query + Filters        | Verified; content/subtask/project and UI tests                              | Substring search, no stemming                      |
-| JSON export/import and rollback               | db/backup                     | Verified; duplicate/conflict/size/reference tests and clean-browser restore | Plaintext exports                                  |
-| PWA, offline shell and safe update            | VitePWA + PwaNotice           | Verified in Chromium, real offline reload/update lifecycle                  | Install UX varies by browser                       |
-| Foreground reminders                          | platform/reminders            | Verified with controlled notifications and suppression/failure tests        | Real OS display not observed; app must remain open |
-| Settings and localized content                | SettingsView + content model  | Verified English/Spanish switching, fallback and contract tests             | No RTL translation                                 |
-| Optional phase-2 sync and advanced features   | Future adapters               | N/A to local MVP; not implemented                                           | Requires separate product/security decisions       |
+| Capability / acceptance                       | Owner                         | Status and evidence                                                                              | Risk                                              |
+| --------------------------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------------ | ------------------------------------------------- |
+| Scaffold, models, local storage, upgrades     | models + db                   | Verified; repository and migration tests                                                         | Browser eviction remains possible                 |
+| Tasks, metadata, subtasks, projects, ordering | tasks + projects + repository | Verified; UI/domain/browser tests                                                                | Large vault performance unmeasured                |
+| Undo, bulk, archive, trash and restore        | repository + WorkspaceList    | Verified; stale/bulk rollback and UI tests                                                       | Undo is session-local and last action only        |
+| Notes, tags, pins, safe preview, autosave     | notes + useDraft              | Verified; UI and malicious Markdown browser tests                                                | Abrupt OS closure can lose the last unsaved input |
+| Search and filters                            | domain/query + Filters        | Verified; content/subtask/project and UI tests                                                   | Substring search, no stemming                     |
+| JSON export/import and rollback               | db/backup                     | Verified; duplicate/conflict/size/reference tests and clean-browser restore                      | Plaintext exports                                 |
+| PWA, offline shell and safe update            | VitePWA + PwaNotice           | Verified in Chromium, real offline reload/update lifecycle                                       | Install UX varies by browser                      |
+| Foreground reminders                          | platform/reminders            | Verified with controlled notifications, and in Chrome 124 on an Android 15 emulator (2026-12-21) | No physical phone or iOS; app must remain open    |
+| Settings and localized content                | SettingsView + content model  | Verified English/Spanish switching, fallback and contract tests                                  | No RTL translation                                |
+| Optional phase-2 sync and advanced features   | Future adapters               | N/A to local MVP; not implemented                                                                | Requires separate product/security decisions      |
 
 ## 12. Dated verification
 
