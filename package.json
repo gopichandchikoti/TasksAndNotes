@@ -45,7 +45,7 @@
     "@vitest/coverage-v8": "5.1.0",
     "eslint": "10.14.0",
     "eslint-plugin-react-hooks": "7.1.1",
-    "eslint-plugin-sonarjs": "4.2.2",
+    "eslint-plugin-sonarjs": "4.2.3",
     "fake-indexeddb": "6.2.7",
     "happy-dom": "21.0.4",
     "jscpd": "5.4.2",
@@ -53,7 +53,7 @@
     "sharp": "0.35.5",
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.1",
-    "vite": "8.3.6",
+    "vite": "8.4.5",
     "vite-plugin-pwa": "2.0.0",
     "vitest": "5.1.0"
   },
@@ -61,7 +61,7 @@
     "node": ">=22.23.4 <23 || >=24.0.0"
   },
   "overrides": {
-    "minimatch": "11.0.5",
-    "glob": "14.0.4"
+    "minimatch": "11.0.21",
+    "glob": "14.0.9"
   }
 }
