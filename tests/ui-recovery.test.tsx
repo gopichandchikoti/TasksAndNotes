@@ -147,6 +147,30 @@ it('explains notification denial, tracks offline/online state and safely handles
   online.mockRestore();
 });
 
+it('delivers a reminder on Android, where a page may only notify through its service worker', async () => {
+  const construct = vi.fn(() => {
+    throw new TypeError('Illegal constructor. Use ServiceWorkerRegistration.showNotification() instead.');
+  });
+  vi.stubGlobal('Notification', Object.assign(construct, { permission: 'granted' }));
+  // A real browser answers in a later task, after a plain IndexedDB transaction would have closed.
+  const showNotification = vi.fn(() => new Promise<void>((resolve) => setTimeout(resolve, 20)));
+  Object.defineProperty(navigator, 'serviceWorker', {
+    configurable: true,
+    value: { getRegistration: async () => ({ active: {}, showNotification }) },
+  });
+  const reminder = { ...newTask(0), title: 'Call the clinic', reminderAt: '2020-01-01T00:00:00.000Z' };
+  await db.tasks.add(reminder);
+  render(<App />);
+  await waitFor(async () => expect((await db.tasks.get(reminder.id))?.notifiedAt).toBeDefined());
+  expect(showNotification).toHaveBeenCalledTimes(1);
+  expect(showNotification).toHaveBeenCalledWith(
+    'Task reminder',
+    expect.objectContaining({ body: 'Call the clinic', tag: reminder.id }),
+  );
+  expect(screen.queryByText(/Notifications could not be shown/)).not.toBeInTheDocument();
+  Reflect.deleteProperty(navigator, 'serviceWorker');
+});
+
 it('registers reminders, reports notification failure, and uses keyboard/mobile navigation', async () => {
   const notify = Object.assign(
     vi.fn(() => {

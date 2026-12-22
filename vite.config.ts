@@ -47,6 +47,7 @@ export default defineConfig({
       },
       workbox: {
         cacheId: 'tasksandnotes',
+        importScripts: ['notification-click.js'],
         globPatterns: ['**/*.{js,css,html,png,svg,json,webmanifest}'],
         // Workbox's generic cleanup also matches other apps' precaches at this origin/scope.
         // PrecacheController still removes outdated entries inside this app's current cache.

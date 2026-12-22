@@ -2,7 +2,8 @@
 
 A local-first workspace for the things you need to do and the thoughts you want to keep. React,
 TypeScript and IndexedDB; no account or backend required. Version: **1.0.0** (`package.json` is authoritative).
-Desktop and mobile browsers; installable as a PWA. CI is configured but has not been run on GitHub.
+Desktop and mobile browsers; installable as a PWA.
+
 **Live demo:** https://tasks-and-notes.vercel.app
 
 ![Actual 320px browser test, with synthetic test content](docs/screenshots/mobile.png)
@@ -75,8 +76,8 @@ npm run test:e2e
 ```
 
 `package` builds `dist/`, collects dependency licenses, checks JS size budgets and writes `SHA256SUMS`.
-Serve the whole directory on a static HTTPS host with SPA fallback to `index.html`. Mirror the security
-headers in `vite.config.ts`; Vite's preview headers do not configure another host. Verify checksums
+Serve the whole directory on a static HTTPS host with SPA fallback to `index.html`. The security
+headers in `vite.config.ts` apply to local preview only. `vercel.json` repeats them for Vercel; mirror them on any other host. Verify checksums
 against the locally reviewed package; they do not establish a publisher identity. Updates prompt for
 reload and disable that action while an editor is open. Back up before upgrades. To roll back, serve
 a previous compatible build and reload after closing editors; avoid older code after schema changes.
@@ -119,9 +120,8 @@ and reopen the latest record. Import error: use a valid app export; invalid file
 Offline unavailable: load the production app once online and allow its service worker to finish.
 Port occupied: inspect its listener or choose a free port explicitly; never stop unrelated services.
 
-The audit has four **low** development-tool findings from one unpatched `deepmerge` advisory in the
-Workbox build chain. Runtime dependency audit is clean; moderate/high/critical counts are zero.
-No screen-reader, physical-device, hosted-CI or field Web Vitals certification is claimed.
+The dependency audit reported no findings on 2026-12-21.
+No screen-reader, physical-device or field Web Vitals certification is claimed.
 
 Architecture, contracts, design references and limits: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 Dependency notices: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The source license awaits the
